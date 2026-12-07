@@ -15,6 +15,7 @@ pub fn golden_dir() -> Option<PathBuf> {
     }
     let here = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     c.push(here.join("../testdata/golden"));
+    c.push(here.join("../../testdata/golden"));
     c.push(here.join("../../../../testdata/golden"));
     let found = c.iter().find(|d| d.join("MANIFEST.md").is_file()).cloned();
     if found.is_none() {
